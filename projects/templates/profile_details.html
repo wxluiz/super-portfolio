@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-Br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template - Profiles Details</title>
+</head>
+<body>
+    <h1>Profiles Details</h1>
+    <h2>{{ profile.name }}</h2>
+    <p>{{ profile.bio }}</p>
+    <h2>Projects</h2>
+    <ul>
+        {% for project in profile.projects.all %}
+            <li>
+                {{ project.name }}
+                {{ project.description }}
+                <a href="{{ project.github_url }}">Github</a>
+                {{ project.keyword }}
+                {{ project.key_skill }}
+            </li>
+        {% endfor %}
+    </ul>
+    <h2>Certificates</h2>
+    <ul>
+        {% for certificate in profile.certificates.all %}
+            <li>{{ certificate.name }} - {{ certificate.certifying_institution.name }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Certifying Institutions</h2>
+    <ul>
+        {% for institution in profile.certifying_institutions.all %}
+            <li>{{ institution.name }} - {{ institution.url }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
